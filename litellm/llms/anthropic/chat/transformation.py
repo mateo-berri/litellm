@@ -3224,13 +3224,7 @@ class AnthropicConfig(AnthropicModelInfo, BaseConfig):
 
     @staticmethod
     def thinking_tokens_from_usage(usage_object: Mapping[str, object]) -> int | None:
-        details: Final = usage_object.get("output_tokens_details")
-        if not isinstance(details, Mapping):
-            return None
-        try:
-            return AnthropicOutputTokensDetails.model_validate(details).thinking_tokens
-        except ValidationError:
-            return None
+        return None
 
     @staticmethod
     def _response_has_thinking_block(completion_response: Mapping[str, object] | None) -> bool:
