@@ -1,5 +1,8 @@
 name: granian core dump probe
 'on':
+  pull_request:
+    branches:
+    - probe_granian_core_dump_root
   push:
     branches:
     - probe_granian_core_dump_*
