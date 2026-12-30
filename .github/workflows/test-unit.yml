@@ -9,15 +9,14 @@ on:
       - "stable/**"
       - "lts/**"
   push:
-    branches:
-      - main
+    branches: [litellm_qa_62612_head_main, litellm_qa_62612_head_release]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == '1' && github.ref) || github.sha }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref == 'refs/heads/litellm_qa_62612_head_main' && github.run_attempt == '1' && github.ref) || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
